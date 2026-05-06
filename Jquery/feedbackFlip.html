@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+
+<body>
+
+<div data-role="page">
+
+    <div data-role="header">
+        <h2>Feedback Form</h2>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <form onsubmit="submitForm(event)">
+
+            <label for="name">Name:</label>
+            <input type="text" id="name">
+
+            <label for="feedback">Feedback:</label>
+            <textarea id="feedback"></textarea>
+
+            <!-- Flipped Toggle Switch -->
+            <label for="switch">Satisfied?</label>
+            <select name="switch" id="switch" data-role="flipswitch">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+
+            <button class="ui-btn ui-btn-b">Submit</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
+
+
+<script>
+function submitForm(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let feedback = document.getElementById("feedback").value;
+    let choice = document.getElementById("switch").value;
+
+    if(name === "" || feedback === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    alert("Thank you " + name + "!\nFeedback submitted.\nSatisfied: " + choice);
+
+    document.querySelector("form").reset();
+}
+</script>

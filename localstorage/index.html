@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h2>User Registration</h2>
+
+    <form onsubmit="saveData(event)">
+
+        <input class="form-control mb-2" type="text" id="fname" placeholder="First Name" required>
+
+        <input class="form-control mb-2" type="text" id="lname" placeholder="Last Name" required>
+
+        <input class="form-control mb-2" type="date" id="dob" required>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <input class="form-control mb-2" type="text" id="mobile" placeholder="Mobile (10 digits)" required>
+
+        <input class="form-control mb-2" type="email" id="email" placeholder="Email" required>
+
+        <button class="btn btn-primary">Submit</button>
+
+    </form>
+</div>
+
+<script>
+function saveData(e) {
+    e.preventDefault();
+
+    let fname = document.getElementById("fname").value;
+    let lname = document.getElementById("lname").value;
+    let dob = document.getElementById("dob").value;
+    let mobile = document.getElementById("mobile").value;
+    let email = document.getElementById("email").value;
+
+    let gender = document.querySelector('input[name="gender"]:checked');
+    if(!gender) {
+        alert("Select gender");
+        return;
+    }
+
+    // Mobile validation
+    if(mobile.length != 10 || isNaN(mobile)) {
+        alert("Invalid mobile number");
+        return;
+    }
+
+    let user = {
+        fname: fname,
+        lname: lname,
+        dob: dob,
+        gender: gender.value,
+        mobile: mobile,
+        email: email
+    };
+
+    // Get old data
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users.push(user);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    window.location.href = "display.html";
+}
+</script>
+
+</body>
+</html>

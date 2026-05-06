@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments</title>
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <style>
+/* Blue department boxes */
+.ui-grid-d h4 {
+    background: #4a6fb3;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Orange buttons */
+.ui-btn {
+    background: #e67e22 !important;
+    color: white !important;
+    border-radius: 8px !important;
+}
+
+/* Spacing */
+.ui-block-a, .ui-block-b, .ui-block-c, .ui-block-d, .ui-block-e {
+    text-align: center;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Home Page -->
+<div data-role="page" id="home">
+
+    <div data-role="header">
+        <h2>Departments</h2>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <!-- Grid -->
+        <div class="ui-grid-d">
+
+            <div class="ui-block-a">
+                <h4>IT</h4>
+                <a href="#it" class="ui-btn ui-btn-inline">Button</a>
+            </div>
+
+            <div class="ui-block-b">
+                <h4>COMP</h4>
+                <a href="#comp" class="ui-btn ui-btn-inline">Button</a>
+            </div>
+
+            <div class="ui-block-c">
+                <h4>ETC</h4>
+                <a href="#etc" class="ui-btn ui-btn-inline">Button</a>
+            </div>
+
+            <div class="ui-block-d">
+                <h4>MECH</h4>
+                <a href="#mech" class="ui-btn ui-btn-inline">Button</a>
+            </div>
+
+            <div class="ui-block-e">
+                <h4>ELECT</h4>
+                <a href="#elect" class="ui-btn ui-btn-inline">Button</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- IT Page -->
+<div data-role="page" id="it">
+    <div data-role="header"><h2>IT Dept</h2></div>
+    <div class="ui-content">
+        <p>Information Technology Department</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- COMP Page -->
+<div data-role="page" id="comp">
+    <div data-role="header"><h2>COMP Dept</h2></div>
+    <div class="ui-content">
+        <p>Computer Engineering Department</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- ETC Page -->
+<div data-role="page" id="etc">
+    <div data-role="header"><h2>ETC Dept</h2></div>
+    <div class="ui-content">
+        <p>Electronics & Telecommunication</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- MECH Page -->
+<div data-role="page" id="mech">
+    <div data-role="header"><h2>MECH Dept</h2></div>
+    <div class="ui-content">
+        <p>Mechanical Engineering</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- ELECT Page -->
+<div data-role="page" id="elect">
+    <div data-role="header"><h2>ELECT Dept</h2></div>
+    <div class="ui-content">
+        <p>Electrical Engineering</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

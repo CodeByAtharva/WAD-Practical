@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Menu</title>
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <style>
+        .menu-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div data-role="page" id="home">
+
+    <div data-role="header" style="background:#e67e22; color:white;">
+        <h2>Restaurant Menu</h2>
+    </div>
+
+    <div class="ui-content">
+
+        <ul data-role="listview">
+
+            <li>
+                <a href="#pizza">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg">
+                    <h3>Pizza</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="#burger">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Hamburger.jpg">
+                    <h3>Burger</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="#pasta">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Pasta.jpg">
+                    <h3>Pasta</h3>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- PIZZA PAGE -->
+<div data-role="page" id="pizza">
+    <div data-role="header"><h2>Pizza</h2></div>
+    <div class="ui-content">
+        <img class="menu-img" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg">
+        <p>Cheese Pizza - ₹200</p>
+        <p>Veg Pizza - ₹250</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- BURGER PAGE -->
+<div data-role="page" id="burger">
+    <div data-role="header"><h2>Burger</h2></div>
+    <div class="ui-content">
+        <img class="menu-img" src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Hamburger.jpg">
+        <p>Veg Burger - ₹100</p>
+        <p>Cheese Burger - ₹150</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- PASTA PAGE -->
+<div data-role="page" id="pasta">
+    <div data-role="header"><h2>Pasta</h2></div>
+    <div class="ui-content">
+        <img class="menu-img" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Pasta.jpg">
+        <p>White Sauce Pasta - ₹180</p>
+        <p>Red Sauce Pasta - ₹170</p>
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

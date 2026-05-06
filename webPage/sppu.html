@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SPPU TE-IT Syllabus</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f7;
+        }
+        header, footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">SPPU TE-IT</span>
+    </div>
+</nav>
+
+<!-- Header -->
+<header>
+    <h2>Syllabus Structure</h2>
+</header>
+
+<div class="container mt-4">
+
+    <!-- Image -->
+    <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Savitribai_Phule_Pune_University_Logo.png">
+
+    <!-- Subjects -->
+    <div class="mt-4">
+        <h5>Subjects:</h5>
+        <ul>
+            <li>Data Science</li>
+            <li>Web Technology</li>
+            <li>Artificial Intelligence</li>
+            <li>Computer Networks</li>
+        </ul>
+    </div>
+
+    <!-- Button -->
+    <button class="btn btn-dark" onclick="showSyllabus()">View Detailed Syllabus</button>
+
+    <!-- Hidden Content -->
+    <div id="syllabus" class="mt-3" style="display:none;">
+        <p><b>Data Science:</b> Python, ML Basics</p>
+        <p><b>Web Technology:</b> HTML, CSS, JS</p>
+        <p><b>AI:</b> Search Algorithms</p>
+        <p><b>CN:</b> OSI Model</p>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© SPPU</p>
+</footer>
+
+<script>
+function showSyllabus() {
+    document.getElementById("syllabus").style.display = "block";
+}
+</script>
+
+</body>
+</html>
