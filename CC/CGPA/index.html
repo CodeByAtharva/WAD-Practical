@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CGPA Calculator</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f2f5f9;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:350px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            font-size:24px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            border-radius:5px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        #result{
+            margin-top:20px;
+            text-align:center;
+            font-size:22px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        .error{
+            color:red;
+            text-align:center;
+            margin-top:10px;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CGPA Calculator</h1>
+
+        <input type="number" id="s1" placeholder="Semester 1 SGPA" step="0.01">
+        <input type="number" id="s2" placeholder="Semester 2 SGPA" step="0.01">
+        <input type="number" id="s3" placeholder="Semester 3 SGPA" step="0.01">
+        <input type="number" id="s4" placeholder="Semester 4 SGPA" step="0.01">
+
+        <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+        <div id="result"></div>
+        <div class="error" id="error"></div>
+    </div>
+
+    <script>
+        function calculateCGPA() {
+
+            let grades = [
+                document.getElementById("s1").value,
+                document.getElementById("s2").value,
+                document.getElementById("s3").value,
+                document.getElementById("s4").value
+            ];
+
+            let total = 0;
+            let count = 0;
+
+            document.getElementById("error").innerText = "";
+
+            for(let i = 0; i < grades.length; i++) {
+
+                if(grades[i] !== "") {
+
+                    let value = parseFloat(grades[i]);
+
+                    if(value < 0 || value > 10) {
+                        document.getElementById("error").innerText =
+                            "SGPA must be between 0 and 10";
+                        return;
+                    }
+
+                    total += value;
+                    count++;
+                }
+            }
+
+            if(count === 0) {
+                document.getElementById("error").innerText =
+                    "Please enter at least one SGPA";
+                return;
+            }
+
+            let cgpa = total / count;
+
+            document.getElementById("result").innerText =
+                "CGPA: " + cgpa.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>

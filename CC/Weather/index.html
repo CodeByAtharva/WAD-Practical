@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:350px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h1{
+            margin-bottom:20px;
+            color:#111827;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .weather-box{
+            margin-top:20px;
+            display:none;
+        }
+
+        .temp{
+            font-size:40px;
+            font-weight:bold;
+            margin:10px 0;
+        }
+
+        .city{
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .condition{
+            font-size:18px;
+            color:#4b5563;
+        }
+
+        .details{
+            margin-top:15px;
+            text-align:left;
+        }
+
+        .details p{
+            margin:8px 0;
+        }
+
+        .error{
+            color:red;
+            margin-top:15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Weather Forecast</h1>
+
+        <input type="text" id="cityInput" placeholder="Enter city name">
+
+        <button onclick="getWeather()">Get Weather</button>
+
+        <div class="error" id="error"></div>
+
+        <div class="weather-box" id="weatherBox">
+
+            <div class="city" id="city"></div>
+
+            <div class="temp" id="temp"></div>
+
+            <div class="condition" id="condition"></div>
+
+            <div class="details">
+                <p id="humidity"></p>
+                <p id="wind"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const apiKey = "YOUR_API_KEY";
+
+        async function getWeather(){
+
+            const cityInput = document.getElementById("cityInput").value;
+
+            const error = document.getElementById("error");
+
+            const weatherBox = document.getElementById("weatherBox");
+
+            error.innerText = "";
+
+            if(cityInput === ""){
+                error.innerText = "Please enter a city name";
+                return;
+            }
+
+            try{
+
+                const response = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${cityInput}&appid=${apiKey}&units=metric`
+                );
+
+                if(!response.ok){
+                    throw new Error("City not found");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("city").innerText =
+                    data.name;
+
+                document.getElementById("temp").innerText =
+                    Math.round(data.main.temp) + "°C";
+
+                document.getElementById("condition").innerText =
+                    data.weather[0].main;
+
+                document.getElementById("humidity").innerText =
+                    "Humidity: " + data.main.humidity + "%";
+
+                document.getElementById("wind").innerText =
+                    "Wind Speed: " + data.wind.speed + " km/h";
+
+                weatherBox.style.display = "block";
+
+            }
+            catch(err){
+
+                error.innerText = err.message;
+
+                weatherBox.style.display = "none";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

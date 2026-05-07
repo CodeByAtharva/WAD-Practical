@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(to right, #667eea, #764ba2);
+        }
+
+        .quiz-container{
+            background:white;
+            width:400px;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#111827;
+        }
+
+        #question{
+            font-size:20px;
+            margin-bottom:20px;
+            font-weight:bold;
+        }
+
+        .option{
+            background:#f3f4f6;
+            padding:12px;
+            margin:10px 0;
+            border-radius:6px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .option:hover{
+            background:#dbeafe;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:20px;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        #result{
+            text-align:center;
+            font-size:22px;
+            margin-top:20px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+
+        <h1>Online Quiz</h1>
+
+        <div id="quiz">
+
+            <div id="question"></div>
+
+            <div id="options"></div>
+
+            <button onclick="nextQuestion()">Next</button>
+
+        </div>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        const quizData = [
+
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Transfer Machine Language",
+                    "Hyperlinks and Text Markup Language",
+                    "Home Tool Markup Language"
+                ],
+                answer: "Hyper Text Markup Language"
+            },
+
+            {
+                question: "Which language is used for styling web pages?",
+                options: [
+                    "Python",
+                    "HTML",
+                    "CSS",
+                    "C++"
+                ],
+                answer: "CSS"
+            },
+
+            {
+                question: "Which JavaScript keyword is used to declare variables?",
+                options: [
+                    "var",
+                    "int",
+                    "string",
+                    "float"
+                ],
+                answer: "var"
+            },
+
+            {
+                question: "Which company developed JavaScript?",
+                options: [
+                    "Google",
+                    "Microsoft",
+                    "Netscape",
+                    "Apple"
+                ],
+                answer: "Netscape"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        let score = 0;
+
+        let selectedAnswer = "";
+
+        function loadQuestion(){
+
+            const questionElement =
+                document.getElementById("question");
+
+            const optionsElement =
+                document.getElementById("options");
+
+            questionElement.innerText =
+                quizData[currentQuestion].question;
+
+            optionsElement.innerHTML = "";
+
+            quizData[currentQuestion].options.forEach(option => {
+
+                const div = document.createElement("div");
+
+                div.classList.add("option");
+
+                div.innerText = option;
+
+                div.onclick = () => selectAnswer(option, div);
+
+                optionsElement.appendChild(div);
+            });
+        }
+
+        function selectAnswer(answer, element){
+
+            selectedAnswer = answer;
+
+            const options =
+                document.querySelectorAll(".option");
+
+            options.forEach(opt => {
+                opt.style.background = "#f3f4f6";
+            });
+
+            element.style.background = "#93c5fd";
+        }
+
+        function nextQuestion(){
+
+            if(selectedAnswer === ""){
+                alert("Please select an answer");
+                return;
+            }
+
+            if(selectedAnswer === quizData[currentQuestion].answer){
+                score++;
+            }
+
+            currentQuestion++;
+
+            selectedAnswer = "";
+
+            if(currentQuestion < quizData.length){
+
+                loadQuestion();
+
+            } else {
+
+                document.getElementById("quiz").style.display = "none";
+
+                document.getElementById("result").innerText =
+                    "Your Score: " + score + "/" + quizData.length;
+            }
+        }
+
+        loadQuestion();
+
+    </script>
+
+</body>
+</html>
